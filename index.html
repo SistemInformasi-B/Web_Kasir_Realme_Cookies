@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realme Cookies & Bakery — ERP V2.0 CLOUD</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            espresso: {
+              950: '#1f100a',
+              900: '#2c1810',
+              800: '#3d2217',
+              700: '#522e1f',
+            },
+            caramel: {
+              300: '#f3c683',
+              400: '#e5a95c',
+              500: '#d4943a',
+              600: '#b87624',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#faf4eb',
+              200: '#f3e8d8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-cream-100 text-stone-800 antialiased selection:bg-amber-200 selection:text-espresso-900">
+
+  <!-- ==================== DARK ESPRESSO HEADER ==================== -->
+  <header class="bg-gradient-to-r from-[#26140d] via-[#321b11] to-[#26140d] text-white sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 space-y-3.5">
+      
+      <!-- Top Row: Brand & Right Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-espresso-950 flex items-center justify-center shadow-inner">
+            <i data-lucide="croissant" class="w-6 h-6 stroke-[2.2]"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+                Realme Cookies &amp; Bakery
+              </h1>
+              <span class="text-[10px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 uppercase">
+                ERP V2.0 CLOUD
+              </span>
+            </div>
+            <p class="text-xs text-amber-100/70 mt-1">
+              Sistem Terintegrasi POS, Inventaris BOM &amp; AI Analytics
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Controls: Alert Pill, Role Switcher, Reset Demo -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <!-- Peringatan Button -->
+          <button id="btn-header-alert" type="button" class="flex items-center gap-2 bg-[#3f2316] hover:bg-[#4e2c1c] border border-amber-500/30 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-100 transition">
+            <span>⚠️</span>
+            <span>Peringatan</span>
+            <span id="header-alert-badge" class="px-1.5 py-0.2 text-[11px] font-extrabold rounded-full bg-red-500 text-white">5</span>
+          </button>
+
+          <!-- Role Switcher (RBAC) -->
+          <div class="flex items-center gap-1.5 bg-[#3f2316] border border-amber-500/30 px-3 py-1.5 rounded-xl">
+            <span id="role-icon" class="text-xs">👑</span>
+            <select id="role-select" aria-label="Pilih Peran Pengguna" class="text-xs font-bold text-amber-50 bg-transparent focus:outline-none cursor-pointer pr-1">
+              <option value="admin" class="bg-espresso-900 text-white">Pemilik / Admin</option>
+              <option value="cashier" class="bg-espresso-900 text-white">Staf Kasir</option>
+              <option value="kitchen" class="bg-espresso-900 text-white">Staf Dapur</option>
+            </select>
+          </div>
+
+          <!-- Reset Demo -->
+          <button id="btn-reset-demo" type="button" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/10 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-100/90 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Demo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Navigation Tabs -->
+      <nav id="main-nav" class="flex items-center gap-2 overflow-x-auto pb-0.5">
+        <button data-tab="pos" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
+          <span>Kasir POS &amp; Pre-Order</span>
+        </button>
+
+        <button data-tab="kitchen" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <i data-lucide="chef-hat" class="w-4 h-4"></i>
+          <span>Antrean Produksi Dapur</span>
+          <span id="kitchen-badge" class="px-1.5 py-0.2 text-[11px] font-extrabold rounded-full bg-amber-500 text-espresso-950">2</span>
+        </button>
+
+        <button data-tab="inventory" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <i data-lucide="package" class="w-4 h-4"></i>
+          <span>Inventaris &amp; Otomatisasi BOM</span>
+        </button>
+
+        <button data-tab="dashboard" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Analitik Keuangan</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Role Status Sub-banner -->
+    <div class="bg-[#fdf6ec] text-stone-700 border-b border-amber-900/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <p id="role-banner-text" class="font-medium text-stone-700">
+          👋 Anda masuk sebagai <strong class="text-espresso-900">Pemilik / Admin</strong> — Akses penuh ke seluruh modul operasional, BOM, dan laporan laba rugi.
+        </p>
+        <div class="flex items-center gap-2 text-[11px] font-semibold text-amber-900/70">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Respon POS &lt; 2 dtk &bull; Sinkronisasi Cloud 24/7</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== TAB 1: KASIR POS & PRE-ORDER ==================== -->
+    <section id="tab-pos" class="tab-content">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Katalog Produk Bakery -->
+        <div class="lg:col-span-8">
+          <div class="bg-white rounded-2xl border border-amber-900/10 shadow-sm p-5 space-y-4">
+            <!-- Header & Search -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-extrabold text-base sm:text-lg text-stone-900">Katalog Produk Bakery</h2>
+                <p class="text-xs text-stone-500">Ketuk kartu produk untuk menambahkan ke keranjang POS</p>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="pos-search" placeholder="Cari roti, cookies..." class="w-full pl-9 pr-3.5 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-600">
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 flex-wrap" id="category-filters">
+              <button data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#2c1810] text-white transition">
+                Semua
+              </button>
+              <button data-cat="Roti Manis" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#f7efe4] text-stone-700 hover:bg-amber-100 transition">
+                🥐 Roti Manis
+              </button>
+              <button data-cat="Cookies" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#f7efe4] text-stone-700 hover:bg-amber-100 transition">
+                🍪 Cookies
+              </button>
+              <button data-cat="Pastry" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#f7efe4] text-stone-700 hover:bg-amber-100 transition">
+                🥧 Pastry
+              </button>
+              <button data-cat="Kue Ulang Tahun" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#f7efe4] text-stone-700 hover:bg-amber-100 transition">
+                🎂 Kue Ulang Tahun
+              </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="pos-product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Keranjang Transaksi & Checkout -->
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-2xl border border-amber-900/10 shadow-sm p-5 sticky top-36 space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+              <h2 class="font-extrabold text-base text-stone-900 flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-700"></i>
+                Keranjang POS
+              </h2>
+              <button id="btn-clear-cart" class="text-xs text-red-600 hover:underline font-semibold">Kosongkan</button>
+            </div>
+
+            <!-- Mode Transaksi Switch -->
+            <div class="grid grid-cols-2 gap-1.5 bg-[#f7efe4] p-1 rounded-xl">
+              <button type="button" id="type-ready" class="order-type-btn active py-2 rounded-lg text-xs font-bold transition">
+                Ready-Stock
+              </button>
+              <button type="button" id="type-preorder" class="order-type-btn py-2 rounded-lg text-xs font-semibold text-stone-600 transition">
+                Pre-Order (PO)
+              </button>
+            </div>
+
+            <!-- Form Detail Pre-Order -->
+            <div id="preorder-fields" class="hidden space-y-2.5 bg-amber-50/80 border border-amber-200 p-3 rounded-xl">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Nama Pemesan / Pelanggan</label>
+                <input type="text" id="po-customer" placeholder="Contoh: Ibu Maria / Acara Kantor" class="w-full px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg focus:outline-none focus:border-amber-600">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-700 mb-1">Tanggal Ambil</label>
+                  <input type="date" id="po-date" class="w-full px-2.5 py-1.5 text-xs bg-white border border-stone-200 rounded-lg focus:outline-none focus:border-amber-600">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-700 mb-1">Catatan Dapur</label>
+                  <input type="text" id="po-note" placeholder="Ucapan / Varian..." class="w-full px-2.5 py-1.5 text-xs bg-white border border-stone-200 rounded-lg focus:outline-none focus:border-amber-600">
+                </div>
+              </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items" class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+              <p class="text-xs text-stone-400 text-center py-8">Belum ada produk dipilih. Ketuk kartu produk di samping.</p>
+            </div>
+
+            <!-- Totals -->
+            <div class="border-t border-stone-100 pt-3 space-y-1.5">
+              <div class="flex justify-between text-xs text-stone-500">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">Rp 0</span>
+              </div>
+              <div class="flex justify-between font-extrabold text-base text-stone-900 pt-1">
+                <span>Total Tagihan</span>
+                <span id="cart-total" class="text-amber-700">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-stone-700">Nominal Pembayaran (Tunai / QRIS)</label>
+              <input type="number" id="cash-received" placeholder="Masukkan uang diterima..." class="w-full px-3 py-2 text-sm font-bold bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-600">
+              <div class="flex justify-between text-xs font-semibold text-stone-500">
+                <span>Kembalian:</span>
+                <span id="cash-change" class="font-extrabold text-emerald-600">Rp 0</span>
+              </div>
+            </div>
+
+            <button id="btn-checkout" class="w-full py-3 bg-[#2c1810] hover:bg-[#3d2217] active:scale-[0.99] text-amber-300 font-bold text-xs sm:text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Bayar &amp; Cetak Struk</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ANTREAN PRODUKSI DAPUR (KDS) ==================== -->
+    <section id="tab-kitchen" class="tab-content hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+        <div>
+          <h2 class="text-lg font-extrabold text-stone-900">Antrean Produksi Dapur (Kitchen Display System)</h2>
+          <p class="text-xs text-stone-500">Sinkronisasi real-time pesanan Pre-Order dari kasir dan produksi batch harian (otomatis memotong stok bahan baku sesuai BOM).</p>
+        </div>
+        <button id="btn-open-batch-modal" class="px-4 py-2.5 bg-[#2c1810] hover:bg-[#3d2217] text-amber-300 text-xs font-bold rounded-xl flex items-center gap-2 shadow-sm transition">
+          <i data-lucide="flame" class="w-4 h-4"></i>
+          <span>Produksi Batch Ready-Stock</span>
+        </button>
+      </div>
+
+      <!-- Kanban 3 Kolom -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white border border-amber-900/10 rounded-2xl p-4 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">1. Pesanan Diterima</span>
+            <span id="count-received" class="text-xs font-extrabold text-stone-500">0</span>
+          </div>
+          <div id="col-received" class="space-y-3 min-h-[220px]"></div>
+        </div>
+
+        <div class="bg-white border border-amber-900/10 rounded-2xl p-4 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-lg">2. Diproses Dapur (Baking)</span>
+            <span id="count-baking" class="text-xs font-extrabold text-stone-500">0</span>
+          </div>
+          <div id="col-baking" class="space-y-3 min-h-[220px]"></div>
+        </div>
+
+        <div class="bg-white border border-amber-900/10 rounded-2xl p-4 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">3. Siap Diambil / Dikirim</span>
+            <span id="count-ready" class="text-xs font-extrabold text-stone-500">0</span>
+          </div>
+          <div id="col-ready" class="space-y-3 min-h-[220px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INVENTARIS & OTOMATISASI BOM ==================== -->
+    <section id="tab-inventory" class="tab-content hidden space-y-6">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+        <div>
+          <h2 class="text-lg font-extrabold text-stone-900">Inventaris Bahan Baku &amp; Otomatisasi Bill of Materials (BOM)</h2>
+          <p class="text-xs text-stone-500">Pemantauan stok minimum, tanggal kedaluwarsa (shelf-life), dan perhitungan HPP otomatis setiap resep roti.</p>
+        </div>
+        <button id="btn-open-ing-modal" class="px-4 py-2.5 bg-[#2c1810] hover:bg-[#3d2217] text-amber-300 text-xs font-bold rounded-xl flex items-center gap-2 shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Tambah Bahan Baku</span>
+        </button>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="inventory-alert-box" class="hidden bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+        <div class="text-xs text-red-900 space-y-1">
+          <p class="font-extrabold">Peringatan Stok &amp; Kedaluwarsa (Shelf-Life Alert):</p>
+          <ul id="inventory-alert-list" class="list-disc list-inside space-y-0.5"></ul>
+        </div>
+      </div>
+
+      <!-- Tabel Inventaris Bahan Baku -->
+      <div class="bg-white rounded-2xl border border-amber-900/10 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-stone-100 bg-[#fdf8f3]">
+          <h3 class="font-extrabold text-sm text-stone-900">Daftar Stok Bahan Baku Dapur</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-bold uppercase text-stone-500">
+                <th class="py-3.5 px-4">Bahan Baku</th>
+                <th class="py-3.5 px-4">Stok Tersedia</th>
+                <th class="py-3.5 px-4">Batas Minimum</th>
+                <th class="py-3.5 px-4">Harga Satuan</th>
+                <th class="py-3.5 px-4">Kedaluwarsa</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Restock Cepat</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body" class="divide-y divide-stone-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bagian Resep & Kalkulator HPP (BOM) -->
+      <div class="space-y-3 pt-2">
+        <div>
+          <h3 class="text-base font-extrabold text-stone-900">Resep Produksi &amp; Kalkulasi HPP Otomatis (Bill of Materials)</h3>
+          <p class="text-xs text-stone-500">Komposisi bahan baku per unit produk yang terhubung otomatis dengan transaksi kasir dan produksi dapur.</p>
+        </div>
+        <div id="bom-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ANALITIK KEUANGAN & AI ==================== -->
+    <section id="tab-dashboard" class="tab-content hidden space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">Total Pendapatan</p>
+          <p id="kpi-revenue" class="text-2xl font-extrabold text-stone-900 mt-1">Rp 0</p>
+          <span class="text-[11px] text-emerald-600 font-bold">Ready-Stock &amp; Pre-Order</span>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">Total HPP (COGS)</p>
+          <p id="kpi-cogs" class="text-2xl font-extrabold text-stone-900 mt-1">Rp 0</p>
+          <span class="text-[11px] text-stone-500 font-medium">Kalkulasi otomatis BOM</span>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">Laba Kotor (Gross Profit)</p>
+          <p id="kpi-profit" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</p>
+          <span id="kpi-margin" class="text-[11px] text-emerald-700 font-bold">Margin: 0%</span>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">Total Transaksi</p>
+          <p id="kpi-tx-count" class="text-2xl font-extrabold text-amber-700 mt-1">0</p>
+          <span class="text-[11px] text-stone-500 font-medium">Tercatat di sistem cloud</span>
+        </div>
+      </div>
+
+      <!-- AI Demand Forecasting & Smart Expiry Promo -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-gradient-to-br from-[#2c1810] to-[#462618] text-white p-5 rounded-2xl shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="p-1.5 bg-amber-400/20 rounded-lg"><i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i></span>
+            <h3 class="font-bold text-sm text-amber-200">AI Demand Forecasting &amp; Rekomendasi Produksi</h3>
+          </div>
+          <div id="ai-forecast-list" class="space-y-2 text-xs text-amber-50/90"></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="p-1.5 bg-amber-100 text-amber-800 rounded-lg"><i data-lucide="tag" class="w-4 h-4"></i></span>
+            <h3 class="font-bold text-sm text-stone-900">Smart Expiry Promo Scanner (Zero-Waste)</h3>
+          </div>
+          <p class="text-xs text-stone-500">Otomatis mendeteksi bahan baku mendekati kedaluwarsa untuk rekomendasi diskon bundling:</p>
+          <div id="smart-promo-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <h3 class="font-bold text-sm text-stone-900 mb-4">Tren Pendapatan &amp; Laba Kotor Harian</h3>
+          <canvas id="revenueChart" height="140"></canvas>
+        </div>
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <h3 class="font-bold text-sm text-stone-900 mb-4">Produk Terlaris (Best-Seller)</h3>
+          <canvas id="bestSellerChart" height="175"></canvas>
+        </div>
+      </div>
+
+      <!-- Laporan Laba Rugi / Riwayat Transaksi -->
+      <div class="bg-white rounded-2xl border border-amber-900/10 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-stone-100 bg-[#fdf8f3]">
+          <h3 class="font-extrabold text-sm text-stone-900">Laporan Laba Rugi &amp; Riwayat Transaksi</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-bold uppercase text-stone-500">
+                <th class="py-3 px-4">ID Struk</th>
+                <th class="py-3 px-4">Waktu</th>
+                <th class="py-3 px-4">Jenis</th>
+                <th class="py-3 px-4">Detail Produk</th>
+                <th class="py-3 px-4">Omzet</th>
+                <th class="py-3 px-4">HPP</th>
+                <th class="py-3 px-4">Laba Kotor</th>
+              </tr>
+            </thead>
+            <tbody id="tx-history-body" class="divide-y divide-stone-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: PRODUKSI BATCH DAPUR ==================== -->
+  <div id="batch-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-stone-900">Produksi Batch Roti (Update Stok)</h3>
+        <button onclick="closeModal('batch-modal')" class="text-stone-400 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-stone-500">Menambah stok roti ready-stock di etalase kasir dan memotong bahan baku secara otomatis sesuai resep BOM.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Pilih Produk Roti</label>
+          <select id="batch-product-select" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Jumlah Produksi (pcs)</label>
+          <input type="number" id="batch-qty" value="12" min="1" class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('batch-modal')" class="px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-xl">Batal</button>
+        <button id="btn-confirm-batch" class="px-4 py-2 text-xs font-bold bg-[#2c1810] hover:bg-[#3d2217] text-amber-300 rounded-xl">Proses Baking &amp; Potong Bahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TAMBAH BAHAN BAKU ==================== -->
+  <div id="ing-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-stone-900">Tambah Bahan Baku Baru</h3>
+        <button onclick="closeModal('ing-modal')" class="text-stone-400 hover:text-stone-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Nama Bahan Baku</label>
+          <input type="text" id="new-ing-name" placeholder="Contoh: Keju Cheddar Parut" class="w-full px-3 py-2 border border-stone-200 rounded-xl">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Stok Awal</label>
+            <input type="number" id="new-ing-stock" placeholder="5000" class="w-full px-3 py-2 border border-stone-200 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Satuan</label>
+            <select id="new-ing-unit" class="w-full px-3 py-2 border border-stone-200 rounded-xl bg-stone-50">
+              <option value="gram">gram</option>
+              <option value="ml">ml</option>
+              <option value="butir">butir</option>
+              <option value="pcs">pcs</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Batas Minimum</label>
+            <input type="number" id="new-ing-min" placeholder="1000" class="w-full px-3 py-2 border border-stone-200 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Harga per Satuan (Rp)</label>
+            <input type="number" id="new-ing-cost" placeholder="45" class="w-full px-3 py-2 border border-stone-200 rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Tanggal Kedaluwarsa</label>
+          <input type="date" id="new-ing-expiry" class="w-full px-3 py-2 border border-stone-200 rounded-xl">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('ing-modal')" class="px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-xl">Batal</button>
+        <button id="btn-save-ing" class="px-4 py-2 text-xs font-bold bg-[#2c1810] hover:bg-[#3d2217] text-amber-300 rounded-xl">Simpan Bahan Baku</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STRUK CETAK (THERMAL PRINT) ==================== -->
+  <div id="print-receipt-area" class="hidden print-only p-4 font-mono text-xs text-black max-w-[300px] mx-auto">
+    <div class="text-center border-b border-dashed border-black pb-2 mb-2">
+      <p class="font-bold text-sm">REALME COOKIES &amp; BAKERY</p>
+      <p>Jl. Sam Ratulangi, Manado</p>
+      <p id="receipt-meta" class="mt-1"></p>
+    </div>
+    <div id="receipt-items" class="space-y-1 border-b border-dashed border-black pb-2 mb-2"></div>
+    <div id="receipt-totals" class="space-y-1"></div>
+    <div class="text-center mt-4 pt-2 border-t border-dashed border-black">
+      <p>Terima kasih telah berbelanja!</p>
+      <p>Freshly Baked Every Day</p>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript -->
+  <script src="js/data.js"></script>
+  <script src="js/pos.js"></script>
+  <script src="js/kitchen.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
